@@ -2266,7 +2266,7 @@ body.mode-3d .toasts{left:50%;right:auto;transform:translateX(-50%);width:min(44
       '<section class="section" aria-labelledby="fb-h"><h2 class="h-sec" id="fb-h">' + esc(t('feedbackTitle')) + '</h2><p class="lead" style="margin-top:0">' + esc(t('feedbackLead')) + '</p><div class="row">' +
         (fbUrl ? '<a class="btn btn-primary" href="' + esc(fbUrl) + '" target="_blank" rel="noopener noreferrer">' + icon('chat') + esc(t('fbOpen')) + ' <span class="sr">' + esc(t('newTab')) + '</span></a><span class="small muted">' + esc(t('fbNoPersonal')) + '</span>' : '<span class="small muted">' + esc(t('fbNA')) + '</span>') + '</div>' +
         '<div class="credit-box"><p class="eyebrow">Created by</p><ul class="credit-list">' +
-        [['Benjamin Avdakovic', '718212'], ['Jakub Arkadiusz Grzywa', '721493'], ['Mika Voigt', '734789'], ['Thilo Hachisuka', '707067']].map(function (p) { return '<li><b>' + esc(p[0]) + '</b> <span>(' + p[1] + ')</span></li>'; }).join('') +
+        [['Benjamin Avdakovic'], ['Jakub Arkadiusz Grzywa'], ['Mika Voigt'], ['Thilo Hachisuka']].map(function (p) { return '<li><b>' + esc(p[0]) + '</b></li>'; }).join('') +
         '</ul></div></section>' +
       '<section class="section" id="sources" aria-labelledby="src-h"><h2 class="h-sec" id="src-h">' + esc(t('sourceListTitle')) + '</h2>' + sourcesBlock('h3') + '</section>' +
       '<div class="end-actions"><button class="btn" data-action="back3d">' + icon('back') + esc(t('back3d')) + '</button><button class="btn btn-primary" data-action="new-mission">' + esc(t('playAgain')) + '</button><button class="btn" data-action="nav" data-to="stations">' + icon('grid') + esc(t('allStations')) + '</button></div>';
@@ -6927,7 +6927,7 @@ body.mode-3d .toasts{left:50%;right:auto;transform:translateX(-50%);width:min(44
 </style>
 <script>
 (function () {
-  var TEAM = [['Benjamin Avdakovic', '718212'], ['Jakub Arkadiusz Grzywa', '721493'], ['Mika Voigt', '734789'], ['Thilo Hachisuka', '707067']];
+  var TEAM = [['Benjamin Avdakovic'], ['Jakub Arkadiusz Grzywa'], ['Mika Voigt'], ['Thilo Hachisuka']];
   var CAST = [['CEO Benjamin', 'Benjamin Avdakovic'], ['Jakub', 'Jakub Arkadiusz Grzywa'], ['Thilo', 'Thilo Hachisuka'], ['Mika', 'Mika Voigt']];
   function el(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; }
   function dots(root) { var w = el('ccx-dots', ''); for (var i = 0; i < 34; i++) { var s = document.createElement('i'); s.style.left = (Math.random() * 100) + '%'; s.style.animationDuration = (7 + Math.random() * 9) + 's'; s.style.animationDelay = (-Math.random() * 12) + 's'; s.style.opacity = 0; w.appendChild(s); } root.appendChild(w); }
@@ -6936,7 +6936,7 @@ body.mode-3d .toasts{left:50%;right:auto;transform:translateX(-50%);width:min(44
     var root = el('ccx ccx-intro', '<div class="ccx-glow"></div>'); dots(root);
     var stage = el('ccx-stage', ''); stage.style.height = '70vh'; root.appendChild(stage);
     var p1 = el('ccx-phase', '<p class="ccx-eye">eufom · Intercultural Psychology · Winter Semester 2026/27</p><p class="ccx-by">A game by</p><div class="ccx-names">' +
-      TEAM.map(function (t) { return '<div class="ccx-n"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div>');
+      TEAM.map(function (t) { return '<div class="ccx-n"><b>' + t[0] + '</b></div>'; }).join('') + '</div>');
     var p2 = el('ccx-phase wait', '<div class="ccx-title">CULTURE CODE</div><div class="ccx-sub">MISSION DAY ONE</div><div class="ccx-line"></div>');
     stage.appendChild(p1); stage.appendChild(p2);
     var skip = document.createElement('button'); skip.className = 'ccx-skip'; skip.type = 'button'; skip.textContent = 'Skip intro ›'; root.appendChild(skip);
@@ -6957,10 +6957,10 @@ body.mode-3d .toasts{left:50%;right:auto;transform:translateX(-50%);width:min(44
     var root = el('ccx ccx-credits', '<div class="ccx-glow"></div>'); dots(root);
     var dur = 46;
     var roll = el('ccx-roll', '<h2>CULTURE CODE</h2><p class="ccx-sub">MISSION DAY ONE</p>' +
-      '<div class="ccx-sec"><h3>Created by</h3>' + TEAM.map(function (t) { return '<p>' + t[0] + '<small>' + t[1] + '</small></p>'; }).join('') + '</div>' +
+      '<div class="ccx-sec"><h3>Created by</h3>' + TEAM.map(function (t) { return '<p>' + t[0] + '</p>'; }).join('') + '</div>' +
       '<div class="ccx-sec"><h3>Starring</h3>' + CAST.map(function (c) { return '<div class="ccx-role"><span>' + c[0] + '</span><i>·</i><span>' + c[1] + '</span></div>'; }).join('') + '</div>' +
       '<div class="ccx-sec"><h3>Module</h3><p>Intercultural Psychology<small>eufom · Winter Semester 2026/27</small></p></div>' +
-      '<div class="ccx-sec"><h3>Lecturer</h3><p>Prof. Dr. Eleonore Soei-Winkels</p></div>' +
+      
       '<div class="ccx-sec"><h3>Based on the work of</h3><p>Schein · Hall · Hofstede · Trompenaars · Gelfand<br>Berry · Bennett · Adler · Kirkpatrick · Kolb</p></div>' +
       '<div class="ccx-sec"><h3>Built with</h3><p>Claude (Claude Opus 5.5) by Anthropic</p></div>' +
       '<div class="ccx-sec"><p><small>All companies, persons and cases in this game are fictional.</small></p><p class="ccx-end">Thank you for playing!</p></div>');
